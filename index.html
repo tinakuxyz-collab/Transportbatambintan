@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mak Gondrong Transport Batam — Sewa Kendaraan & Tour Wisata Batam</title>
+    <meta name="description" content="Jasa sewa kendaraan & paket wisata Batam. Alphard, Elf, Hiace, Avanza, Xenia. Harga transparan, pelayanan profesional.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: { 50:'#f0f4f8', 100:'#d9e2ec', 200:'#bcccdc', 300:'#9fb3c8', 400:'#829ab1', 500:'#627d98', 600:'#486581', 700:'#334e68', 800:'#243b53', 900:'#102a43' },
+                        gold: { 50:'#fffdf5', 100:'#fff9e6', 200:'#fff0bf', 300:'#ffe699', 400:'#ffd966', 500:'#f0c040', 600:'#d4a017', 700:'#b8860b', 800:'#8b6914', 900:'#5c4513' },
+                        ocean: { 50:'#e6f7ff', 100:'#b3e5ff', 200:'#80d4ff', 300:'#4dc3ff', 400:'#1ab2ff', 500:'#0099e6', 600:'#007acc', 700:'#005c99', 800:'#003d66', 900:'#001f33' }
+                    },
+                    fontFamily: { inter: ['Inter', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+        body { background: #f8fafc; }
+
+        .hero-bg {
+            background: linear-gradient(135deg, #102a43 0%, #1a3a5c 30%, #0d4f6e 60%, #0a3d5c 100%);
+            position: relative; overflow: hidden;
+        }
+        .hero-bg::before {
+            content: ''; position: absolute; inset: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        .hero-bg::after {
+            content: ''; position: absolute; bottom: -2px; left: 0; right: 0; height: 120px;
+            background: linear-gradient(to top, #f8fafc, transparent);
+        }
+
+        .float-anim { animation: floatY 6s ease-in-out infinite; }
+        @keyframes floatY { 0%,100%{ transform: translateY(0); } 50%{ transform: translateY(-12px); } }
+
+        .card-hover { transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+        .card-hover:hover { transform: translateY(-8px); box-shadow: 0 25px 60px -12px rgba(0,0,0,0.15); }
+
+        .vehicle-card { position: relative; overflow: hidden; border-radius: 16px; }
+        .vehicle-card::before {
+            content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+            transition: left 0.6s ease;
+        }
+        .vehicle-card:hover::before { left: 150%; }
+
+        .dest-item { transition: all 0.3s ease; }
+        .dest-item:hover { transform: translateX(8px); background: rgba(240,192,64,0.08); }
+
+        .pulse-dot { animation: pulse 2s infinite; }
+        @keyframes pulse { 0%{ box-shadow: 0 0 0 0 rgba(34,197,94,0.6); } 70%{ box-shadow: 0 0 0 10px rgba(34,197,94,0); } 100%{ box-shadow: 0 0 0 0 rgba(34,197,94,0); } }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #f0c040, #ffd966, #f0c040);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .price-tag {
+            background: linear-gradient(135deg, #f0c040 0%, #d4a017 100%);
+            clip-path: polygon(8% 0%, 100% 0%, 100% 100%, 8% 100%, 0% 50%);
+        }
+
+        .nav-glass {
+            background: rgba(16,42,67,0.85);
+            backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .section-divider {
+            height: 4px; width: 60px; border-radius: 2px;
+            background: linear-gradient(90deg, #f0c040, #0099e6);
+        }
+
+        .toast {
+            position: fixed; bottom: 30px; right: 30px; z-index: 9999;
+            transform: translateY(120%); opacity: 0;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .toast.show { transform: translateY(0); opacity: 1; }
+
+        @media (max-width: 768px) {
+            .hero-bg::after { height: 60px; }
+        }
+
+        .scroll-indicator {
+            animation: scrollBounce 2s ease-in-out infinite;
+        }
+        @keyframes scrollBounce {
+            0%,100% { transform: translateY(0); opacity: 1; }
+            50% { transform: translateY(10px); opacity: 0.5; }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- NAVIGATION -->
+    <nav class="nav-glass fixed top-0 left-0 right-0 z-50" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold-500 to-gold-700 flex items-center justify-center shadow-lg">
+                        <i data-lucide="car" class="w-5 h-5 text-navy-900"></i>
+                    </div>
+                    <div>
+                        <span class="text-white font-bold text-sm md:text-base tracking-tight">MAK GONDRONG</span>
+                        <span class="hidden sm:inline text-ocean-300 text-xs ml-1 font-medium">TRANSPORT BATAM</span>
+                    </div>
+                </div>
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#destinasi" class="text-navy-200 hover:text-gold-400 text-sm font-medium transition-colors">Destinasi</a>
+                    <a href="#armada" class="text-navy-200 hover:text-gold-400 text-sm font-medium transition-colors">Armada</a>
+                    <a href="#harga" class="text-navy-200 hover:text-gold-400 text-sm font-medium transition-colors">Harga</a>
+                    <a href="#pemesanan" class="text-navy-200 hover:text-gold-400 text-sm font-medium transition-colors">Pesan</a>
+                    <a href="https://wa.me/6283826965283" target="_blank"
+                       class="bg-gradient-to-r from-gold-500 to-gold-600 text-navy-900 px-5 py-2.5 rounded-xl text-sm font-semibold hover:shadow-lg hover:shadow-gold-500/25 transition-all active:scale-95">
+                        <span class="flex items-center gap-2"><i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp</span>
+                    </a>
+                </div>
+                <button id="mobileMenuBtn" class="md:hidden text-white p-2 rounded-lg hover:bg-white/10 transition-colors">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="md:hidden hidden border-t border-white/10">
+            <div class="px-4 py-4 space-y-2 bg-navy-900/95 backdrop-blur-lg">
+                <a href="#destinasi" class="block text-navy-200 hover:text-gold-400 text-sm font-medium py-2.5 px-3 rounded-lg hover:bg-white/5 transition-all mobile-link">Destinasi</a>
+                <a href="#armada" class="block text-navy-200 hover:text-gold-400 text-sm font-medium py-2.5 px-3 rounded-lg hover:bg-white/5 transition-all mobile-link">Armada</a>
+                <a href="#harga" class="block text-navy-200 hover:text-gold-400 text-sm font-medium py-2.5 px-3 rounded-lg hover:bg-white/5 transition-all mobile-link">Harga</a>
+                <a href="#pemesanan" class="block text-navy-200 hover:text-gold-400 text-sm font-medium py-2.5 px-3 rounded-lg hover:bg-white/5 transition-all mobile-link">Pesan Sekarang</a>
+                <a href="https://wa.me/6283826965283" target="_blank"
+                   class="block text-center bg-gradient-to-r from-gold-500 to-gold-600 text-navy-900 px-5 py-3 rounded-xl text-sm font-semibold mt-3">
+                    <span class="flex items-center justify-center gap-2"><i data-lucide="message-circle" class="w-4 h-4"></i> Hubungi WhatsApp</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero-bg min-h-screen flex items-center relative pt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 relative z-10 w-full">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+                <div class="space-y-8">
+                    <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/15 rounded-full px-4 py-2">
+                        <span class="w-2.5 h-2.5 bg-green-400 rounded-full pulse-dot"></span>
+                        <span class="text-ocean-200 text-xs sm:text-sm font-medium">Tersedia 24 Jam — Batam, Kepulauan Riau</span>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-extrabold text-white leading-[1.05] tracking-tight">
+                        Jelajahi <span class="gradient-text">Batam</span> Bersama Kami
+                    </h1>
+
+                    <p class="text-navy-200 text-base sm:text-lg leading-relaxed max-w-xl">
+                        Sewa kendaraan premium dengan sopir berpengalaman. Nikmati perjalanan wisata Batam yang nyaman, aman, dan berkesan bersama <strong class="text-white">Mak Gondrong Transport</strong>.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="https://wa.me/6283826965283?text=Halo%20Mak%20Gondrong%2C%20saya%20ingin%20menyewa%20kendaraan%20di%20Batam"
+                           target="_blank"
+                           class="inline-flex items-center justify-center gap-3 bg-gradient-to-r from-gold-500 to-gold-600 text-navy-900 px-8 py-4 rounded-2xl text-base font-bold hover:shadow-2xl hover:shadow-gold-500/30 transition-all active:scale-95">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                            Pesan via WhatsApp
+                        </a>
+                        <a href="#armada" class="inline-flex items-center justify-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 text-white px-8 py-4 rounded-2xl text-base font-semibold hover:bg-white/20 transition-all active:scale-95">
+                            Lihat Armada <i data-lucide="arrow-down" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+
+                    <!-- Quick Stats -->
+                    <div class="flex flex-wrap gap-6 pt-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-ocean-500/20 flex items-center justify-center">
+                                <i data-lucide="star" class="w-5 h-5 text-gold-400"></i>
+                            </div>
+                            <div>
+                                <div class="text-white font-bold text-lg">5+</div>
+                                <div class="text-navy-300 text-xs">Unit Armada</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-ocean-500/20 flex items-center justify-center">
+                                <i data-lucide="map-pin" class="w-5 h-5 text-ocean-300"></i>
+                            </div>
+                            <div>
+                                <div class="text-white font-bold text-lg">20+</div>
+                                <div class="text-navy-300 text-xs">Destinasi</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-ocean-500/20 flex items-center justify-center">
+                                <i data-lucide="users" class="w-5 h-5 text-ocean-300"></i>
+                            </div>
+                            <div>
+                                <div class="text-white font-bold text-lg">1000+</div>
+                                <div class="text-navy-300 text-xs">Pelanggan Puas</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Image -->
+                <div class="relative float-anim hidden lg:block">
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl shadow-black/30 border border-white/10">
+                        <img src="https://z-cdn-media.chatglm.cn/files/eb0e93c4-bac3-403a-9caa-fc1ccb7faf62.jpg?auth_key=1882928208-38405a34e2894940bee915b7093e4803-0-112875d50ad667a35a1a194a7f3104d6"
+                             alt="Toyota Alphard - Mak Gondrong Transport Batam"
+                             class="w-full h-[480px] object-cover">
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-navy-900/90 via-navy-900/40 to-transparent p-6">
+                            <div class="flex items-center gap-3">
+                                <span class="bg-gold-500 text-navy-900 text-xs font-bold px-3 py-1 rounded-full">PREMIUM</span>
+                                <span class="text-white font-semibold">Toyota Alphard</span>
+                            </div>
+                            <p class="text-navy-200 text-sm mt-1">Kenyamanan kelas atas untuk perjalanan Anda</p>
+                        </div>
+                    </div>
+                    <!-- Floating Badge -->
+                    <div class="absolute -top-4 -right-4 bg-white rounded-2xl shadow-xl p-4 flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-xl bg-green-100 flex items-center justify-center">
+                            <i data-lucide="shield-check" class="w-6 h-6 text-green-600"></i>
+                        </div>
+                        <div>
+                            <div class="text-navy-900 font-bold text-sm">Terpercaya</div>
+                            <div class="text-navy-500 text-xs">Sopir Berpengalaman</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 scroll-indicator">
+            <div class="w-8 h-12 rounded-full border-2 border-white/30 flex items-start justify-center p-2">
+                <div class="w-1.5 h-3 bg-white/60 rounded-full"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DESTINASI WISATA -->
+    <section id="destinasi" class="py-20 md:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="inline-block text-ocean-600 text-xs font-bold uppercase tracking-widest mb-4">Explore Batam</span>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-navy-900 tracking-tight">Destinasi <span class="text-ocean-600">Wisata Batam</span></h2>
+                <div class="section-divider mx-auto mt-5"></div>
+                <p class="text-navy-500 mt-5 max-w-2xl mx-auto text-base leading-relaxed">Kunjungi tempat-tempat ikonik di Batam. Kami siap antar Anda ke semua destinasi favorit berikut ini.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- Category: Wisata Alam & Landmark -->
+                <div class="lg:col-span-2 bg-gradient-to-br from-ocean-50 to-white rounded-2xl border border-ocean-100 p-6 md:p-8">
+                    <div class="flex items-center gap-3 mb-5">
+                        <div class="w-10 h-10 rounded-xl bg-ocean-500 flex items-center justify-center">
+                            <i data-lucide="palmtree" class="w-5 h-5 text-white"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-navy-900">Wisata Alam & Landmark</h3>
+                    </div>
+                    <div class="grid sm:grid-cols-2 gap-2">
+                        <div class="dest-item flex items-center gap-3 px-4 py-3 rounded-xl cursor-default">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-ocean-500 flex-shrink-0"></i>
+                            <span class="text-navy-700 text-sm font-medium">Jembatan Barelang</span>
+                        </div>
+                        <div class="dest-item flex items-center gap-3 px-4 py-3 rounded-xl cursor-default">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-ocean-500 flex-shrink-0"></i>
+                            <span class="text-navy-700 text-sm font-medium">Puncak Beliung</span>
+                        </div>
+                        <div class="dest-item flex items-center gap-3 px-4 py-3 rounded-xl cursor-default">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-ocean-500 flex-shrink-0"></i>
+                            <span class="text-navy-700 text-sm font-medium">Pasir Pink</span>
+                        </div>
+                        <div class="dest-item flex items-center gap-3 px-4 py-3 rounded-xl cursor-default">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-ocean-500 flex-shrink-0"></i>
+                            <span class="text-navy-700 text-sm font-medium">Dinos Gate</span>
+                        </div>
+                        <div class="dest-item flex items-center gap-3 px-4 py-3 rounded-xl cursor-default">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-ocean-500 flex-shrink-0"></i>
+                            <span class="text-navy-700 text-sm font-medium">Batam Zoo</span>
+                        </div>
+                        <div class="dest-item flex items-center gap-3 px-4 py-3 rounded-xl cursor-default">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-ocean-500 flex-shrink-0"></i>
+                            <span class="text-navy-700 text-sm font-medium">Museum Batam</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category: Wisata Religi -->
+                <div class="bg-gradient-to-br from-gold-50 to-white rounded-2xl border border-gold-100 p-6 md:p-8">
+                    <div class="flex items-center gap-3 mb-5">
+                        <div class="w-10 h-10 rounded-xl bg-gold-600 flex items-center justify-center">
+                            <i data-lucide="landmark" class="w-5 h-5 text-white"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-navy-900">Wisata Religi</h3>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="dest-item flex items-center gap-3 px-4 py-3 rounded-xl cursor-default">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-gold-600 flex-shrink-0"></i>
+                            <span class="text-navy-700 text-sm font-medium">Masjid Agung Batam</span>
+                        </div>
+                        <div class="dest-item flex items-center gap-3 px-4 py-3 rounded-xl cursor-default">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-gold-600 flex-shrink-0"></i>
+                            <span class="text-navy-700 text-sm font-medium">Masjid Cheng Ho</span>
+                        </div>
+                        <div class="dest-item flex items-center gap-3 px-4 py-3 rounded-xl cursor-default">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-gold-600 flex-shrink-0"></i>
+                            <span class="text-navy-700 text-sm font-medium">Masjid Sultan Mahmud</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category: Belanja & Oleh-Oleh -->
+                <div class="bg-gradient-to-br from-rose-50 to-white rounded-2xl border border-rose-100 p-6 md:p-8">
+                    <div class="flex items-center gap-3 mb-5">
+                        <div class="w-10 h-10 rounded-xl bg-rose-500 flex items-center justify-center">
+                            <i data-lucide="shopping-bag" class="w-5 h-5 text-white"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-navy-900">Belanja & Oleh-Oleh</h3>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="dest-item flex items-center gap-3 px-4 py-3 rounded-xl cursor-default">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-rose-500 flex-shrink-0"></i>
+                            <span class="text-navy-700 text-sm font-medium">Oleh-oleh Coffee 70</span>
+                        </div>
+                        <div class="dest-item flex items-center gap-3 px-4 py-3 rounded-xl cursor-default">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-rose-500 flex-shrink-0"></i>
+                            <span class="text-navy-700 text-sm font-medium">Oleh-oleh Kue Lapis Alya</span>
+                        </div>
+                        <div class="dest-item flex items-center gap-3 px-4 py-3 rounded-xl cursor-default">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-rose-500 flex-shrink-0"></i>
+                            <span class="text-navy-700 text-sm font-medium">Italy Moda (Toko Kain)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category: Mall -->
+                <div class="lg:col-span-2 bg-gradient-to-br from-violet-50 to-white rounded-2xl border border-violet-100 p-6 md:p-8">
+                    <div class="flex items-center gap-3 mb-5">
+                        <div class="w-10 h-10 rounded-xl bg-violet-500 flex items-center justify-center">
+                            <i data-lucide="store" class="w-5 h-5 text-white"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-navy-900">Pusat Perbelanjaan (Mall)</h3>
+                    </div>
+                    <div class="grid sm:grid-cols-2 gap-2">
+                        <div class="dest-item flex items-center gap-3 px-4 py-3 rounded-xl cursor-default">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-violet-500 flex-shrink-0"></i>
+                            <span class="text-navy-700 text-sm font-medium">Nagoya Hill Mall</span>
+                        </div>
+                        <div class="dest-item flex items-center gap-3 px-4 py-3 rounded-xl cursor-default">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-violet-500 flex-shrink-0"></i>
+                            <span class="text-navy-700 text-sm font-medium">Mega Mall Batam</span>
+                        </div>
+                        <div class="dest-item flex items-center gap-3 px-4 py-3 rounded-xl cursor-default">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-violet-500 flex-shrink-0"></i>
+                            <span class="text-navy-700 text-sm font-medium">Grand Batam Mall</span>
+                        </div>
+                        <div class="dest-item flex items-center gap-3 px-4 py-3 rounded-xl cursor-default">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-violet-500 flex-shrink-0"></i>
+                            <span class="text-navy-700 text-sm font-medium">One Batam Mall</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category: Aktivitas -->
+                <div class="bg-gradient-to-br from-emerald-50 to-white rounded-2xl border border-emerald-100 p-6 md:p-8">
+                    <div class="flex items-center gap-3 mb-5">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-500 flex items-center justify-center">
+                            <i data-lucide="zap" class="w-5 h-5 text-white"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-navy-900">Aktivitas & Kuliner</h3>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="dest-item flex items-center gap-3 px-4 py-3 rounded-xl cursor-default">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-emerald-500 flex-shrink-0"></i>
+                            <span class="text-navy-700 text-sm font-medium">ATV & Jetski</span>
+                        </div>
+                        <div class="dest-item flex items-center gap-3 px-4 py-3 rounded-xl cursor-default">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-emerald-500 flex-shrink-0"></i>
+                            <span class="text-navy-700 text-sm font-medium">Gokart</span>
+                        </div>
+                        <div class="dest-item flex items-center gap-3 px-4 py-3 rounded-xl cursor-default">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-emerald-500 flex-shrink-0"></i>
+                            <span class="text-navy-700 text-sm font-medium">Makan Seafood</span>
+                        </div>
+                        <div class="dest-item flex items-center gap-3 px-4 py-3 rounded-xl cursor-default">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-emerald-500 flex-shrink-0"></i>
+                            <span class="text-navy-700 text-sm font-medium">Massage/Spa Family</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-10">
+                <p class="text-navy-500 text-sm mb-4">💡 Bisa request tambah destinasi sesuai keinginan Anda!</p>
+                <a href="#pemesanan" class="inline-flex items-center gap-2 bg-navy-900 text-white px-6 py-3 rounded-xl text-sm font-semibold hover:bg-navy-800 transition-all active:scale-95">
+                    Susun Itinerary Anda <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ARMADA SECTION -->
+    <section id="armada" class="py-20 md:py-28 bg-gradient-to-b from-slate-50 to-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="inline-block text-ocean-600 text-xs font-bold uppercase tracking-widest mb-4">Our Fleet</span>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-navy-900 tracking-tight">Pilih <span class="text-ocean-600">Armada</span> Anda</h2>
+                <div class="section-divider mx-auto mt-5"></div>
+                <p class="text-navy-500 mt-5 max-w-2xl mx-auto">Semua kendaraan terawat, bersih, dan disertai sopir berpengalaman yang menguasai rute wisata Batam.</p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Alphard -->
+                <div class="vehicle-card card-hover bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden group">
+                    <div class="relative h-56 overflow-hidden bg-gradient-to-br from-navy-800 to-navy-900">
+                        <img src="https://z-cdn-media.chatglm.cn/files/eb0e93c4-bac3-403a-9caa-fc1ccb7faf62.jpg?auth_key=1882928208-38405a34e2894940bee915b7093e4803-0-112875d50ad667a35a1a194a7f3104d6"
+                             alt="Toyota Alphard" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute top-3 left-3">
+                            <span class="bg-gold-500 text-navy-900 text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">Premium</span>
+                        </div>
+                        <div class="absolute top-3 right-3">
+                            <span class="bg-navy-900/80 backdrop-blur-sm text-white text-xs font-semibold px-3 py-1 rounded-full">5 Seats</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-navy-900 mb-1">Toyota Alphard</h3>
+                        <p class="text-navy-400 text-sm mb-4">Kenyamanan kelas premium untuk perjalanan mewah</p>
+                        <div class="flex items-end justify-between">
+                            <div>
+                                <div class="text-navy-400 text-xs line-through">IDR 4.000.000</div>
+                                <div class="text-2xl font-extrabold text-navy-900">IDR 3.505.000</div>
+                                <div class="text-navy-400 text-xs">/ Full Day</div>
+                            </div>
+                            <a href="https://wa.me/6283826965283?text=Halo%2C%20saya%20ingin%20sewa%20Alphard%20full%20day"
+                               target="_blank" class="bg-navy-900 text-white p-3 rounded-xl hover:bg-navy-800 transition-colors active:scale-90">
+                                <i data-lucide="message-circle" class="w-5 h-5"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Elf Long -->
+                <div class="vehicle-card card-hover bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden group">
+                    <div class="relative h-56 overflow-hidden bg-gradient-to-br from-blue-800 to-blue-900">
+                        <img src="https://z-cdn-media.chatglm.cn/files/343d9b7b-6e04-4024-a8bc-ed7084038038.jpg?auth_key=1882928208-064a6d3ef14249934ff17181a8063b-0-fac4b6fc065ce51f5c1fbb7696cc0c0f"
+                             alt="Isuzu Elf Long" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute top-3 left-3">
+                            <span class="bg-ocean-500 text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">Rombongan</span>
+                        </div>
+                        <div class="absolute top-3 right-3">
+                            <span class="bg-navy-900/80 backdrop-blur-sm text-white text-xs font-semibold px-3 py-1 rounded-full">18 Seats</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-navy-900 mb-1">Elf Long</h3>
+                        <p class="text-navy-400 text-sm mb-4">Cocok untuk grup besar dan rombongan keluarga</p>
+                        <div class="flex items-end justify-between">
+                            <div>
+                                <div class="text-2xl font-extrabold text-navy-900">IDR 1.500.000</div>
+                                <div class="text-navy-400 text-xs">/ Full Day</div>
+                            </div>
+                            <a href="https://wa.me/6283826965283?text=Halo%2C%20saya%20ingin%20sewa%20Elf%20Long%20full%20day"
+                               target="_blank" class="bg-navy-900 text-white p-3 rounded-xl hover:bg-navy-800 transition-colors active:scale-90">
+                                <i data-lucide="message-circle" class="w-5 h-5"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hiace -->
+                <div class="vehicle-card card-hover bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden group">
+                    <div class="relative h-56 overflow-hidden bg-gradient-to-br from-indigo-800 to-indigo-900">
+                        <img src="https://z-cdn-media.chatglm.cn/files/3779d41a-3ceb-49f7-991c-97b4bf699530.jpg?auth_key=1882928208-c95bbb6296ff4ee3b8b50fafb3f55b75-0-3b76b5a0e89e5d4ac1c6aa79f2f48a6a"
+                             alt="Toyota Hiace" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute top-3 left-3">
+                            <span class="bg-indigo-500 text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">Populer</span>
+                        </div>
+                        <div class="absolute top-3 right-3">
+                            <span class="bg-navy-900/80 backdrop-blur-sm text-white text-xs font-semibold px-3 py-1 rounded-full">15 Seats</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-navy-900 mb-1">Toyota Hiace</h3>
+                        <p class="text-navy-400 text-sm mb-4">Pilihan tepat untuk keluarga besar atau arisan</p>
+                        <div class="flex items-end justify-between">
+                            <div>
+                                <div class="text-2xl font-extrabold text-navy-900">IDR 1.210.000</div>
+                                <div class="text-navy-400 text-xs">/ Full Day</div>
+                            </div>
+                            <a href="https://wa.me/6283826965283?text=Halo%2C%20saya%20ingin%20sewa%20Hiace%20full%20day"
+                               target="_blank" class="bg-navy-900 text-white p-3 rounded-xl hover:bg-navy-800 transition-colors active:scale-90">
+                                <i data-lucide="message-circle" class="w-5 h-5"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Avanza -->
+                <div class="vehicle-card card-hover bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden group">
+                    <div class="relative h-56 overflow-hidden bg-gradient-to-br from-teal-800 to-teal-900">
+                        <img src="https://z-cdn-media.chatglm.cn/files/87d0b958-b542-4dfd-a93a-4167ca307a57.jpg?auth_key=1882928208-fd2e5cf208a04c3c862b174ca45f5981-0-d738b0711141a16adfcf0f3350670a95"
+                             alt="Toyota Avanza" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute top-3 left-3">
+                            <span class="bg-teal-500 text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">Ekonomis</span>
+                        </div>
+                        <div class="absolute top-3 right-3">
+                            <span class="bg-navy-900/80 backdrop-blur-sm text-white text-xs font-semibold px-3 py-1 rounded-full">6 Seats</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-navy-900 mb-1">Toyota Avanza</h3>
+                        <p class="text-navy-400 text-sm mb-4">Praktis dan hemat untuk keliling Batam</p>
+                        <div class="flex items-end justify-between">
+                            <div>
+                                <div class="text-2xl font-extrabold text-navy-900">IDR 700.000</div>
+                                <div class="text-navy-400 text-xs">/ Full Day</div>
+                            </div>
+                            <a href="https://wa.me/6283826965283?text=Halo%2C%20saya%20ingin%20sewa%20Avanza%20full%20day"
+                               target="_blank" class="bg-navy-900 text-white p-3 rounded-xl hover:bg-navy-800 transition-colors active:scale-90">
+                                <i data-lucide="message-circle" class="w-5 h-5"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- New Xenia 1 -->
+                <div class="vehicle-card card-hover bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden group">
+                    <div class="relative h-56 overflow-hidden bg-gradient-to-br from-amber-800 to-amber-900">
+                        <img src="https://z-cdn-media.chatglm.cn/files/cca405f2-a96d-4c97-becf-85cb3a74af32.jpg?auth_key=1882928208-8839cf479bda4a32b2dd289d476138dd-0-6553988d3389e3dead2568fcd22378ba"
+                             alt="New Xenia" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute top-3 left-3">
+                            <span class="bg-amber-500 text-navy-900 text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">Ekonomis</span>
+                        </div>
+                        <div class="absolute top-3 right-3">
+                            <span class="bg-navy-900/80 backdrop-blur-sm text-white text-xs font-semibold px-3 py-1 rounded-full">6 Seats</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-navy-900 mb-1">New Xenia</h3>
+                        <p class="text-navy-400 text-sm mb-4">Harga bersahabat, kenyamanan tetap terjaga</p>
+                        <div class="flex items-end justify-between">
+                            <div>
+                                <div class="text-2xl font-extrabold text-navy-900">IDR 700.000</div>
+                                <div class="text-navy-400 text-xs">/ Full Day</div>
+                            </div>
+                            <a href="https://wa.me/6283826965283?text=Halo%2C%20saya%20ingin%20sewa%20New%20Xenia%20full%20day"
+                               target="_blank" class="bg-navy-900 text-white p-3 rounded-xl hover:bg-navy-800 transition-colors active:scale-90">
+                                <i data-lucide="message-circle" class="w-5 h-5"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- New Xenia 2 (Showroom) -->
+                <div class="vehicle-card card-hover bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden group">
+                    <div class="relative h-56 overflow-hidden bg-gradient-to-br from-slate-700 to-slate-800">
+                        <img src="https://z-cdn-media.chatglm.cn/files/83dd2f5f-0065-48a0-a113-f56974b10a5d.jpg?auth_key=1882928208-a891a951075c4579bdf38fbf10b71ca1-0-74b4f15a95ff345d627b33f910501925"
+                             alt="New Xenia Showroom" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute top-3 left-3">
+                            <span class="bg-slate-600 text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">Ekonomis</span>
+                        </div>
+                        <div class="absolute top-3 right-3">
+                            <span class="bg-navy-900/80 backdrop-blur-sm text-white text-xs font-semibold px-3 py-1 rounded-full">6 Seats</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-navy-900 mb-1">New Xenia</h3>
+                        <p class="text-navy-400 text-sm mb-4">Unit tambahan untuk kebutuhan lebih banyak</p>
+                        <div class="flex items-end justify-between">
+                            <div>
+                                <div class="text-2xl font-extrabold text-navy-900">IDR 700.000</div>
+                                <div class="text-navy-400 text-xs">/ Full Day</div>
+                            </div>
+                            <a href="https://wa.me/6283826965283?text=Halo%2C%20saya%20ingin%20sewa%20New%20Xenia%20full%20day"
+                               target="_blank" class="bg-navy-900 text-white p-3 rounded-xl hover:bg-navy-800 transition-colors active:scale-90">
+                                <i data-lucide="message-circle" class="w-5 h-5"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HARGA TABLE -->
+    <section id="harga" class="py-20 md:py-28 bg-white">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="inline-block text-ocean-600 text-xs font-bold uppercase tracking-widest mb-4">Pricing</span>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-navy-900 tracking-tight">Daftar Harga <span class="text-ocean-600">Full Day</span></h2>
+                <div class="section-divider mx-auto mt-5"></div>
+                <p class="text-navy-500 mt-5 max-w-2xl mx-auto">Harga sudah termasuk sopir dan bahan bakar. Tersedia pembayaran dalam 3 mata uang.</p>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-xl overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left">
+                        <thead>
+                            <tr class="bg-navy-900 text-white">
+                                <th class="px-6 py-5 text-sm font-semibold">Kendaraan</th>
+                                <th class="px-6 py-5 text-sm font-semibold text-center">Kapasitas</th>
+                                <th class="px-6 py-5 text-sm font-semibold text-right">IDR</th>
+                                <th class="px-6 py-5 text-sm font-semibold text-right">SGD</th>
+                                <th class="px-6 py-5 text-sm font-semibold text-right">MYR</th>
+                                <th class="px-6 py-5 text-sm font-semibold text-center">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100">
+                            <tr class="hover:bg-gold-50/50 transition-colors">
+                                <td class="px-6 py-5">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-lg bg-gold-100 flex items-center justify-center flex-shrink-0">
+                                            <i data-lucide="crown" class="w-5 h-5 text-gold-600"></i>
+                                        </div>
+                                        <div>
+                                            <div class="font-bold text-navy-900 text-sm">Toyota Alphard</div>
+                                            <div class="text-navy-400 text-xs">Premium MPV</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-5 text-center"><span class="bg-navy-100 text-navy-700 text-xs font-bold px-3 py-1 rounded-full">5 Seats</span></td>
+                                <td class="px-6 py-5 text-right font-bold text-navy-900 text-sm">3.505.000</td>
+                                <td class="px-6 py-5 text-right font-bold text-navy-900 text-sm">270</td>
+                                <td class="px-6 py-5 text-right font-bold text-navy-900 text-sm">800</td>
+                                <td class="px-6 py-5 text-center">
+                                    <a href="https://wa.me/6283826965283?text=Halo%2C%20saya%20ingin%20sewa%20Alphard%20full%20day" target="_blank"
+                                       class="inline-flex items-center gap-1.5 bg-ocean-600 text-white text-xs font-semibold px-4 py-2 rounded-lg hover:bg-ocean-700 transition-colors">
+                                        Pesan
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-slate-50 transition-colors">
+                                <td class="px-6 py-5">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-lg bg-blue-100 flex items-center justify-center flex-shrink-0">
+                                            <i data-lucide="bus" class="w-5 h-5 text-blue-600"></i>
+                                        </div>
+                                        <div>
+                                            <div class="font-bold text-navy-900 text-sm">Elf Long</div>
+                                            <div class="text-navy-400 text-xs">Minibus Besar</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-5 text-center"><span class="bg-navy-100 text-navy-700 text-xs font-bold px-3 py-1 rounded-full">18 Seats</span></td>
+                                <td class="px-6 py-5 text-right font-bold text-navy-900 text-sm">1.500.000</td>
+                                <td class="px-6 py-5 text-right font-bold text-navy-900 text-sm">120</td>
+                                <td class="px-6 py-5 text-right font-bold text-navy-900 text-sm">360</td>
+                                <td class="px-6 py-5 text-center">
+                                    <a href="https://wa.me/6283826965283?text=Halo%2C%20saya%20ingin%20sewa%20Elf%20Long%20full%20day" target="_blank"
+                                       class="inline-flex items-center gap-1.5 bg-ocean-600 text-white text-xs font-semibold px-4 py-2 rounded-lg hover:bg-ocean-700 transition-colors">
+                                        Pesan
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-slate-50 transition-colors">
+                                <td class="px-6 py-5">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-lg bg-indigo-100 flex items-center justify-center flex-shrink-0">
+                                            <i data-lucide="van" class="w-5 h-5 text-indigo-600"></i>
+                                        </div>
+                                        <div>
+                                            <div class="font-bold text-navy-900 text-sm">Toyota Hiace</div>
+                                            <div class="text-navy-400 text-xs">Van 15 Penumpang</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-5 text-center"><span class="bg-navy-100 text-navy-700 text-xs font-bold px-3 py-1 rounded-full">15 Seats</span></td>
+                                <td class="px-6 py-5 text-right font-bold text-navy-900 text-sm">1.210.000</td>
+                                <td class="px-6 py-5 text-right font-bold text-navy-900 text-sm">105</td>
+                                <td class="px-6 py-5 text-right font-bold text-navy-900 text-sm">300</td>
+                                <td class="px-6 py-5 text-center">
+                                    <a href="https://wa.me/6283826965283?text=Halo%2C%20saya%20ingin%20sewa%20Hiace%20full%20day" target="_blank"
+                                       class="inline-flex items-center gap-1.5 bg-ocean-600 text-white text-xs font-semibold px-4 py-2 rounded-lg hover:bg-ocean-700 transition-colors">
+                                        Pesan
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-slate-50 transition-colors">
+                                <td class="px-6 py-5">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-lg bg-teal-100 flex items-center justify-center flex-shrink-0">
+                                            <i data-lucide="car" class="w-5 h-5 text-teal-600"></i>
+                                        </div>
+                                        <div>
+                                            <div class="font-bold text-navy-900 text-sm">Toyota Avanza</div>
+                                            <div class="text-navy-400 text-xs">MPV Keluarga</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-5 text-center"><span class="bg-navy-100 text-navy-700 text-xs font-bold px-3 py-1 rounded-full">6 Seats</span></td>
+                                <td class="px-6 py-5 text-right font-bold text-navy-900 text-sm">700.000</td>
+                                <td class="px-6 py-5 text-right font-bold text-navy-900 text-sm">55</td>
+                                <td class="px-6 py-5 text-right font-bold text-navy-900 text-sm">155</td>
+                                <td class="px-6 py-5 text-center">
+                                    <a href="https://wa.me/6283826965283?text=Halo%2C%20saya%20ingin%20sewa%20Avanza%20full%20day" target="_blank"
+                                       class="inline-flex items-center gap-1.5 bg-ocean-600 text-white text-xs font-semibold px-4 py-2 rounded-lg hover:bg-ocean-700 transition-colors">
+                                        Pesan
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-slate-50 transition-colors">
+                                <td class="px-6 py-5">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-lg bg-amber-100 flex items-center justify-center flex-shrink-0">
+                                            <i data-lucide="car" class="w-5 h-5 text-amber-600"></i>
+                                        </div>
+                                        <div>
+                                            <div class="font-bold text-navy-900 text-sm">New Xenia</div>
+                                            <div class="text-navy-400 text-xs">MPV Ekonomis</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-5 text-center"><span class="bg-navy-100 text-navy-700 text-xs font-bold px-3 py-1 rounded-full">6 Seats</span></td>
+                                <td class="px-6 py-5 text-right font-bold text-navy-900 text-sm">700.000</td>
+                                <td class="px-6 py-5 text-right font-bold text-navy-900 text-sm">55</td>
+                                <td class="px-6 py-5 text-right font-bold text-navy-900 text-sm">155</td>
+                                <td class="px-6 py-5 text-center">
+                                    <a href="https://wa.me/6283826965283?text=Halo%2C%20saya%20ingin%20sewa%20New%20Xenia%20full%20day" target="_blank"
+                                       class="inline-flex items-center gap-1.5 bg-ocean-600 text-white text-xs font-semibold px-4 py-2 rounded-lg hover:bg-ocean-700 transition-colors">
+                                        Pesan
+                                    </a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="bg-slate-50 px-6 py-4 border-t border-slate-100">
+                    <div class="flex flex-wrap items-center gap-4 text-xs text-navy-500">
+                        <span class="flex items-center gap-1.5"><i data-lucide="info" class="w-3.5 h-3.5"></i> Harga sudah termasuk sopir & BBM</span>
+                        <span class="flex items-center gap-1.5"><i data-lucide="clock" class="w-3.5 h-3.5"></i> Durasi: Full Day (10-12 jam)</span>
+                        <span class="flex items-center gap-1.5"><i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Harga dapat berubah sewaktu-waktu</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FORM PEMESANAN -->
+    <section id="pemesanan" class="py-20 md:py-28 bg-gradient-to-b from-slate-50 to-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="inline-block text-ocean-600 text-xs font-bold uppercase tracking-widest mb-4">Booking</span>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-navy-900 tracking-tight">Pesan <span class="text-ocean-600">Sekarang</span></h2>
+                <div class="section-divider mx-auto mt-5"></div>
+                <p class="text-navy-500 mt-5 max-w-2xl mx-auto">Isi form di bawah, dan pesanan Anda akan langsung dikirim via WhatsApp.</p>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-xl p-6 sm:p-8 md:p-10">
+                <form id="bookingForm" class="space-y-6">
+                    <div class="grid sm:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-semibold text-navy-700 mb-2">Nama Lengkap *</label>
+                            <input type="text" id="nama" required placeholder="Masukkan nama Anda"
+                                   class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-navy-900 text-sm placeholder:text-navy-300 focus:outline-none focus:ring-2 focus:ring-ocean-500/30 focus:border-ocean-500 transition-all">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-navy-700 mb-2">No. WhatsApp *</label>
+                            <input type="tel" id="whatsapp" required placeholder="08xxxxxxxxxx"
+                                   class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-navy-900 text-sm placeholder:text-navy-300 focus:outline-none focus:ring-2 focus:ring-ocean-500/30 focus:border-ocean-500 transition-all">
+                        </div>
+                    </div>
+
+                    <div class="grid sm:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-semibold text-navy-700 mb-2">Pilih Kendaraan *</label>
+                            <select id="kendaraan" required
+                                    class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-navy-900 text-sm focus:outline-none focus:ring-2 focus:ring-ocean-500/30 focus:border-ocean-500 transition-all appearance-none"
+                                    style="background-image: url('data:image/svg+xml;utf8,<svg fill=&quot;%23627d98&quot; viewBox=&quot;0 0 24 24&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;><path d=&quot;M7 10l5 5 5-5z&quot;/></svg>'); background-repeat: no-repeat; background-position: right 12px center; background-size: 20px;">
+                                <option value="">-- Pilih Kendaraan --</option>
+                                <option value="Alphard (5 Seats) - IDR 3.505.000">Toyota Alphard — IDR 3.505.000</option>
+                                <option value="Elf Long (18 Seats) - IDR 1.500.000">Elf Long — IDR 1.500.000</option>
+                                <option value="Hiace (15 Seats) - IDR 1.210.000">Toyota Hiace — IDR 1.210.000</option>
+                                <option value="Avanza (6 Seats) - IDR 700.000">Toyota Avanza — IDR 700.000</option>
+                                <option value="New Xenia (6 Seats) - IDR 700.000">New Xenia — IDR 700.000</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-navy-700 mb-2">Tanggal Pemakaian *</label>
+                            <input type="date" id="tanggal" required
+                                   class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-navy-900 text-sm focus:outline-none focus:ring-2 focus:ring-ocean-500/30 focus:border-ocean-500 transition-all">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold text-navy-700 mb-2">Jumlah Penumpang</label>
+                        <input type="number" id="penumpang" min="1" max="20" placeholder="Contoh: 5"
+                               class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-navy-900 text-sm placeholder:text-navy-300 focus:outline-none focus:ring-2 focus:ring-ocean-500/30 focus:border-ocean-500 transition-all">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold text-navy-700 mb-3">Destinasi yang Diinginkan</label>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2" id="destCheckboxes">
+                            <label class="flex items-center gap-2 px-3 py-2 rounded-lg border border-slate-200 cursor-pointer hover:bg-ocean-50 hover:border-ocean-200 transition-all has-[:checked]:bg-ocean-50 has-[:checked]:border-ocean-400 has-[:checked]:text-ocean-700">
+                                <input type="checkbox" value="Jembatan Barelang" class="dest-checkbox w-4 h-4 rounded border-slate-300 text-ocean-600 focus:ring-ocean-500">
+                                <span class="text-xs font-medium text-navy-600">Jembatan Barelang</span>
+                            </label>
+                            <label class="flex items-center gap-2 px-3 py-2 rounded-lg border border-slate-200 cursor-pointer hover:bg-ocean-50 hover:border-ocean-200 transition-all has-[:checked]:bg-ocean-50 has-[:checked]:border-ocean-400 has-[:checked]:text-ocean-700">
+                                <input type="checkbox" value="Masjid Agung" class="dest-checkbox w-4 h-4 rounded border-slate-300 text-ocean-600 focus:ring-ocean-500">
+                                <span class="text-xs font-medium text-navy-600">Masjid Agung</span>
+                            </label>
+                            <label class="flex items-center gap-2 px-3 py-2 rounded-lg border border-slate-200 cursor-pointer hover:bg-ocean-50 hover:border-ocean-200 transition-all has-[:checked]:bg-ocean-50 has-[:checked]:border-ocean-400 has-[:checked]:text-ocean-700">
+                                <input type="checkbox" value="Batam Zoo" class="dest-checkbox w-4 h-4 rounded border-slate-300 text-ocean-600 focus:ring-ocean-500">
+                                <span class="text-xs font-medium text-navy-600">Batam Zoo</span>
+                            </label>
+                            <label class="flex items-center gap-2 px-3 py-2 rounded-lg border border-slate-200 cursor-pointer hover:bg-ocean-50 hover:border-ocean-200 transition-all has-[:checked]:bg-ocean-50 has-[:checked]:border-ocean-400 has-[:checked]:text-ocean-700">
+                                <input type="checkbox" value="Puncak Beliung" class="dest-checkbox w-4 h-4 rounded border-slate-300 text-ocean-600 focus:ring-ocean-500">
+                                <span class="text-xs font-medium text-navy-600">Puncak Beliung</span>
+                            </label>
+                            <label class="flex items-center gap-2 px-3 py-2 rounded-lg border border-slate-200 cursor-pointer hover:bg-ocean-50 hover:border-ocean-200 transition-all has-[:checked]:bg-ocean-50 has-[:checked]:border-ocean-400 has-[:checked]:text-ocean-700">
+                                <input type="checkbox" value="Dinos Gate" class="dest-checkbox w-4 h-4 rounded border-slate-300 text-ocean-600 focus:ring-ocean-500">
+                                <span class="text-xs font-medium text-navy-600">Dinos Gate</span>
+                            </label>
+                            <label class="flex items-center gap-2 px-3 py-2 rounded-lg border border-slate-200 cursor-pointer hover:bg-ocean-50 hover:border-ocean-200 transition-all has-[:checked]:bg-ocean-50 has-[:checked]:border-ocean-400 has-[:checked]:text-ocean-700">
+                                <input type="checkbox" value="Pasir Pink" class="dest-checkbox w-4 h-4 rounded border-slate-300 text-ocean-600 focus:ring-ocean-500">
+                                <span class="text-xs font-medium text-navy-600">Pasir Pink</span>
+                            </label>
+                            <label class="flex items-center gap-2 px-3 py-2 rounded-lg border border-slate-200 cursor-pointer hover:bg-ocean-50 hover:border-ocean-200 transition-all has-[:checked]:bg-ocean-50 has-[:checked]:border-ocean-400 has-[:checked]:text-ocean-700">
+                                <input type="checkbox" value="Masjid Cheng Ho" class="dest-checkbox w-4 h-4 rounded border-slate-300 text-ocean-600 focus:ring-ocean-500">
+                                <span class="text-xs font-medium text-navy-600">Masjid Cheng Ho</span>
+                            </label>
+                            <label class="flex items-center gap-2 px-3 py-2 rounded-lg border border-slate-200 cursor-pointer hover:bg-ocean-50 hover:border-ocean-200 transition-all has-[:checked]:bg-ocean-50 has-[:checked]:border-ocean-400 has-[:checked]:text-ocean-700">
+                                <input type="checkbox" value="Nagoya Hill Mall" class="dest-checkbox w-4 h-4 rounded border-slate-300 text-ocean-600 focus:ring-ocean-500">
+                                <span class="text-xs font-medium text-navy-600">Nagoya Hill Mall</span>
+                            </label>
+                            <label class="flex items-center gap-2 px-3 py-2 rounded-lg border border-slate-200 cursor-pointer hover:bg-ocean-50 hover:border-ocean-200 transition-all has-[:checked]:bg-ocean-50 has-[:checked]:border-ocean-400 has-[:checked]:text-ocean-700">
+                                <input type="checkbox" value="Mega Mall Batam" class="dest-checkbox w-4 h-4 rounded border-slate-300 text-ocean-600 focus:ring-ocean-500">
+                                <span class="text-xs font-medium text-navy-600">Mega Mall Batam</span>
+                            </label>
+                            <label class="flex items-center gap-2 px-3 py-2 rounded-lg border border-slate-200 cursor-pointer hover:bg-ocean-50 hover:border-ocean-200 transition-all has-[:checked]:bg-ocean-50 has-[:checked]:border-ocean-400 has-[:checked]:text-ocean-700">
+                                <input type="checkbox" value="ATV & Jetski" class="dest-checkbox w-4 h-4 rounded border-slate-300 text-ocean-600 focus:ring-ocean-500">
+                                <span class="text-xs font-medium text-navy-600">ATV & Jetski</span>
+                            </label>
+                            <label class="flex items-center gap-2 px-3 py-2 rounded-lg border border-slate-200 cursor-pointer hover:bg-ocean-50 hover:border-ocean-200 transition-all has-[:checked]:bg-ocean-50 has-[:checked]:border-ocean-400 has-[:checked]:text-ocean-700">
+                                <input type="checkbox" value="Seafood" class="dest-checkbox w-4 h-4 rounded border-slate-300 text-ocean-600 focus:ring-ocean-500">
+                                <span class="text-xs font-medium text-navy-600">Makan Seafood</span>
+                            </label>
+                            <label class="flex items-center gap-2 px-3 py-2 rounded-lg border border-slate-200 cursor-pointer hover:bg-ocean-50 hover:border-ocean-200 transition-all has-[:checked]:bg-ocean-50 has-[:checked]:border-ocean-400 has-[:checked]:text-ocean-700">
+                                <input type="checkbox" value="Spa/Massage" class="dest-checkbox w-4 h-4 rounded border-slate-300 text-ocean-600 focus:ring-ocean-500">
+                                <span class="text-xs font-medium text-navy-600">Spa / Massage</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold text-navy-700 mb-2">Catatan Tambahan / Request Destinasi Lain</label>
+                        <textarea id="catatan" rows="3" placeholder="Misalnya: mau tambah ke Otorita, makan di Seafood Golden Prawn, dll."
+                                  class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-navy-900 text-sm placeholder:text-navy-300 focus:outline-none focus:ring-2 focus:ring-ocean-500/30 focus:border-ocean-500 transition-all resize-none"></textarea>
+                    </div>
+
+                    <button type="submit" id="submitBtn"
+                            class="w-full bg-gradient-to-r from-ocean-600 to-ocean-700 text-white py-4 rounded-2xl font-bold text-base hover:shadow-xl hover:shadow-ocean-600/25 transition-all active:scale-[0.98] flex items-center justify-center gap-3">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                        Kirim Pesanan via WhatsApp
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- KEUNGGULAN -->
+    <section class="py-20 md:py-28 bg-navy-900 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-5">
+            <div class="absolute inset-0" style="background-image: url('data:image/svg+xml,%3Csvg width=&quot;40&quot; height=&quot;40&quot; viewBox=&quot;0 0 40 40&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;%3E%3Cg fill=&quot;%23ffffff&quot; fill-opacity=&quot;1&quot; fill-rule=&quot;evenodd&quot;%3E%3Cpath d=&quot;M0 40L40 0H20L0 20M40 40V20L20 40&quot;/%3E%3C/g%3E%3C/svg%3E');"></div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16">
+                <span class="inline-block text-gold-400 text-xs font-bold uppercase tracking-widest mb-4">Why Us</span>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">Mak Gondrong <span class="gradient-text">Transport</span></h2>
+                <div class="section-divider mx-auto mt-5"></div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="text-center p-6 rounded-2xl border border-white/10 bg-white/5 backdrop-blur-sm hover:bg-white/10 transition-all">
+                    <div class="w-14 h-14 rounded-2xl bg-gold-500/20 flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="shield-check" class="w-7 h-7 text-gold-400"></i>
+                    </div>
+                    <h3 class="text-white font-bold text-base mb-2">Aman & Terpercaya</h3>
+                    <p class="text-navy-300 text-sm leading-relaxed">Sopir berpengalaman, kendaraan terawat dan berkala servis</p>
+                </div>
+                <div class="text-center p-6 rounded-2xl border border-white/10 bg-white/5 backdrop-blur-sm hover:bg-white/10 transition-all">
+                    <div class="w-14 h-14 rounded-2xl bg-ocean-500/20 flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="wallet" class="w-7 h-7 text-ocean-300"></i>
+                    </div>
+                    <h3 class="text-white font-bold text-base mb-2">Harga Transparan</h3>
+                    <p class="text-navy-300 text-sm leading-relaxed">Tanpa biaya tersembunyi, harga sudah termasuk sopir & BBM</p>
+                </div>
+                <div class="text-center p-6 rounded-2xl border border-white/10 bg-white/5 backdrop-blur-sm hover:bg-white/10 transition-all">
+                    <div class="w-14 h-14 rounded-2xl bg-emerald-500/20 flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="route" class="w-7 h-7 text-emerald-400"></i>
+                    </div>
+                    <h3 class="text-white font-bold text-base mb-2">Fleksibel Itinerary</h3>
+                    <p class="text-navy-300 text-sm leading-relaxed">Bisa request tambah destinasi sesuai keinginan Anda</p>
+                </div>
+                <div class="text-center p-6 rounded-2xl border border-white/10 bg-white/5 backdrop-blur-sm hover:bg-white/10 transition-all">
+                    <div class="w-14 h-14 rounded-2xl bg-rose-500/20 flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="headphones" class="w-7 h-7 text-rose-400"></i>
+                    </div>
+                    <h3 class="text-white font-bold text-base mb-2">Layanan 24 Jam</h3>
+                    <p class="text-navy-300 text-sm leading-relaxed">Respons cepat kapan saja melalui WhatsApp</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOCIAL MEDIA & FOOTER -->
+    <footer class="bg-navy-950 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+                <!-- Brand -->
+                <div class="lg:col-span-2">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-gold-500 to-gold-700 flex items-center justify-center shadow-lg">
+                            <i data-lucide="car" class="w-6 h-6 text-navy-900"></i>
+                        </div>
+                        <div>
+                            <div class="text-white font-bold text-lg">MAK GONDRONG</div>
+                            <div class="text-ocean-400 text-sm font-medium">TRANSPORT BATAM</div>
+                        </div>
+                    </div>
+                    <p class="text-navy-400 text-sm leading-relaxed max-w-md mb-6">
+                        Jasa sewa kendaraan dengan sopir untuk wisata Batam. Melayani perjalanan dalam kota, antar jemput bandara, dan paket tour wisata Batam.
+                    </p>
+                    <a href="https://wa.me/6283826965283" target="_blank"
+                       class="inline-flex items-center gap-2 bg-green-600 text-white px-5 py-3 rounded-xl text-sm font-semibold hover:bg-green-700 transition-colors">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                        +62 838-2696-5283
+                    </a>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-5">Menu</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#destinasi" class="text-navy-400 hover:text-gold-400 text-sm transition-colors">Destinasi Wisata</a></li>
+                        <li><a href="#armada" class="text-navy-400 hover:text-gold-400 text-sm transition-colors">Armada Kendaraan</a></li>
+                        <li><a href="#harga" class="text-navy-400 hover:text-gold-400 text-sm transition-colors">Daftar Harga</a></li>
+                        <li><a href="#pemesanan" class="text-navy-400 hover:text-gold-400 text-sm transition-colors">Pemesanan</a></li>
+                    </ul>
+                </div>
+
+                <!-- Social Media -->
+                <div>
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-5">Ikuti Kami</h4>
+                    <ul class="space-y-3">
+                        <li>
+                            <a href="https://www.tiktok.com/@MAKGONDRONGBATAM" target="_blank" class="flex items-center gap-3 text-navy-400 hover:text-white text-sm transition-colors group">
+                                <div class="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center group-hover:bg-white/10 transition-colors">
+                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 00-.79-.05A6.34 6.34 0 003.15 15.2a6.34 6.34 0 0010.86 4.46 6.28 6.28 0 001.86-4.47V8.73a8.2 8.2 0 004.77 1.52V6.8a4.84 4.84 0 01-1.05-.11z"/></svg>
+                                </div>
+                                TikTok
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.instagram.com/MAKGONDRONGTRANSPORTBATAM" target="_blank" class="flex items-center gap-3 text-navy-400 hover:text-white text-sm transition-colors group">
+                                <div class="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center group-hover:bg-white/10 transition-colors">
+                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                                </div>
+                                Instagram
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.youtube.com/@MAKGONDRONGBATAM" target="_blank" class="flex items-center gap-3 text-navy-400 hover:text-white text-sm transition-colors group">
+                                <div class="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center group-hover:bg-white/10 transition-colors">
+                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                                </div>
+                                YouTube
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.facebook.com/MAKGONDRONGTRANSPORTBATAM" target="_blank" class="flex items-center gap-3 text-navy-400 hover:text-white text-sm transition-colors group">
+                                <div class="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center group-hover:bg-white/10 transition-colors">
+                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                                </div>
+                                Facebook
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Copyright -->
+            <div class="border-t border-white/10 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <p class="text-navy-500 text-xs">&copy; 2025 Mak Gondrong Transport Batam. All rights reserved.</p>
+                <p class="text-navy-600 text-xs">Batam, Kepulauan Riau — Indonesia</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- FLOATING WHATSAPP BUTTON -->
+    <a href="https://wa.me/6283826965283?text=Halo%20Mak%20Gondrong%2C%20saya%20ingin%20bertanya%20tentang%20sewa%20kendaraan"
+       target="_blank"
+       class="fixed bottom-6 right-6 z-50 bg-green-500 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-2xl shadow-green-500/40 hover:bg-green-600 hover:scale-110 transition-all active:scale-95 group">
+        <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        <span class="absolute -top-1 -right-1 w-4 h-4 bg-red-500 rounded-full border-2 border-white pulse-dot"></span>
+        <!-- Tooltip -->
+        <span class="absolute right-16 bg-navy-900 text-white text-xs font-medium px-3 py-2 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
+            Chat WhatsApp
+        </span>
+    </a>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="toast bg-white rounded-2xl shadow-2xl border border-slate-200 p-4 max-w-sm">
+        <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-xl bg-green-100 flex items-center justify-center flex-shrink-0">
+                <i data-lucide="check-circle" class="w-5 h-5 text-green-600"></i>
+            </div>
+            <div>
+                <div class="font-bold text-navy-900 text-sm">Berhasil!</div>
+                <div class="text-navy-500 text-xs mt-0.5">Pesananan sedang dikirim ke WhatsApp...</div>
+            </div>
+            <button onclick="hideToast()" class="text-navy-300 hover:text-navy-600 ml-auto">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        let menuOpen = false;
+
+        mobileMenuBtn.addEventListener('click', () => {
+            menuOpen = !menuOpen;
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuOpen = false;
+            });
+        });
+
+        // Navbar background on scroll
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.style.background = 'rgba(16,42,67,0.95)';
+                navbar.style.boxShadow = '0 4px 30px rgba(0,0,0,0.2)';
+            } else {
+                navbar.style.background = 'rgba(16,42,67,0.85)';
+                navbar.style.boxShadow = 'none';
+            }
+        });
+
+        // Set minimum date to today
+        const dateInput = document.getElementById('tanggal');
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.setAttribute('min', today);
+
+        // Form Submission → WhatsApp
+        const bookingForm = document.getElementById('bookingForm');
+        bookingForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const nama = document.getElementById('nama').value;
+            const wa = document.getElementById('whatsapp').value;
+            const kendaraan = document.getElementById('kendaraan').value;
+            const tanggal = document.getElementById('tanggal').value;
+            const penumpang = document.getElementById('penumpang').value || '-';
+            const catatan = document.getElementById('catatan').value || '-';
+
+            // Get checked destinations
+            const checkedDests = [];
+            document.querySelectorAll('.dest-checkbox:checked').forEach(cb => {
+                checkedDests.push(cb.value);
+            });
+            const destStr = checkedDests.length > 0 ? checkedDests.join(', ') : 'Belum dipilih (mohon diinfokan)';
+
+            // Format date
+            const dateObj = new Date(tanggal);
+            const formattedDate = dateObj.toLocaleDateString('id-ID', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+
+            const message = `🎬 *PESANAN KENDARAAN — MAK GONDRONG TRANSPORT*
+
+👤 *Nama:* ${nama}
+📱 *WhatsApp:* ${wa}
+🚗 *Kendaraan:* ${kendaraan}
+📅 *Tanggal:* ${formattedDate}
+👥 *Penumpang:* ${penumpang}
+
+📍 *Destinasi:*
+ ${destStr}
+
+📝 *Catatan:*
+ ${catatan}
+
+---
+Dikirim melalui website Mak Gondrong Transport Batam`;
+
+            const encodedMessage = encodeURIComponent(message);
+            const waURL = `https://wa.me/6283826965283?text=${encodedMessage}`;
+
+            // Show toast
+            showToast();
+
+            // Open WhatsApp after a short delay
+            setTimeout(() => {
+                window.open(waURL, '_blank');
+            }, 600);
+        });
+
+        // Toast functions
+        function showToast() {
+            const toast = document.getElementById('toast');
+            toast.classList.add('show');
+            setTimeout(hideToast, 4000);
+        }
+
+        function hideToast() {
+            const toast = document.getElementById('toast');
+            toast.classList.remove('show');
+        }
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href !== '#') {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        const offset = 80;
+                        const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+                        window.scrollTo({ top, behavior: 'smooth' });
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
